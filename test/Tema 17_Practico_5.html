@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema 17_Practico_5</title>
+    <link rel="stylesheet" href="../src/estilo.css">
+</head>
+<body>
+    <div class="contenedor-principal">
+        <p class="subtitulo-test"><strong>TEMA 17. LEY 19/2013 · SUPUESTO PRÁCTICO 5</strong></p>
+        <section class="contenedor-test">
+            <article id="contenido-pregunta">
+                <details class="supuesto hidden" id="supuesto" open><summary>Supuesto práctico</summary><div id="supuesto-texto"></div></details>
+                <div class="pregunta" id="pregunta-texto"></div>
+                <div class="opciones-contenedor" id="opciones-contenedor"></div>
+                <div class="referencia hidden" id="referencia"></div>
+                <div class="navegacion-btn-contenedor">
+                    <button id="comprobar-btn" class="comprobar-btn">Comprobar</button>
+                    <button id="siguiente-btn" class="navegacion-btn">Siguiente</button>
+                </div>
+            </article>
+        </section>
+        <footer class="rectangulo-resumen" id="rectangulo-resumen">
+            <div class="indices-contenedor" id="indices-contenedor"></div>
+        </footer>
+    </div>
+
+    <div id="custom-modal-overlay" class="custom-modal-overlay hidden">
+        <div class="custom-modal">
+            <p id="custom-modal-message"></p>
+            <button id="custom-modal-ok">Aceptar</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const supuestos = ["<p>El Departamento de Cultura de la Administración general de la Comunidad Autónoma del País Vasco gestiona el programa público «Cultura Abierta». En el portal de transparencia figuran la descripción general del programa, su presupuesto inicial y los convenios suscritos, pero aún no se ha publicado la evaluación anual. La ejecución técnica de una parte del programa corresponde a una sociedad mercantil participada en un 60 % por entidades públicas. Asimismo, una empresa privada presta, mediante contrato, el servicio de gestión de inscripciones.</p><p>Jon Galarza presenta una solicitud de acceso dirigida al Departamento. Pide la evaluación anual; el informe jurídico preceptivo emitido durante la tramitación; diversas notas y borradores internos; la identidad profesional de las personas empleadas públicas responsables; el listado de contratos menores; y una base de datos en formato reutilizable. No expone los motivos de su petición y solicita recibir todo por vía electrónica.</p><p>Parte de la petición no identifica con precisión el periodo temporal. Otra parte se refiere a información que no obra en poder del Departamento, aunque este conoce el órgano que la posee. Además, uno de los documentos fue elaborado en su parte principal por otro departamento. Entre los anexos aparece un certificado médico de Ane García-Zapatero, tercera persona identificada, y determinada información económica cuya divulgación, según una empresa afectada, perjudicaría sus intereses comerciales. El órgano concede audiencia a las terceras personas afectadas.</p><p>El Departamento estudia la inadmisión de las notas puramente auxiliares, la disociación de los datos personales, el acceso parcial y la remisión mediante enlace de lo ya publicado. Por el volumen y la complejidad de la documentación comunica una ampliación del plazo.</p><p>Finalmente, concede parte del acceso, deniega el certificado médico, entrega ciertos documentos en un formato distinto del solicitado y permite acceder a otra información pese a la oposición de una tercera persona.</p><p>Jon presenta reclamación ante la Autoridad Vasca de Transparencia-Gardena. En el escrito solicita que se inicie un «proceso de arbitraje». A efectos de las cinco últimas preguntas, debe valorarse la verdadera naturaleza de esa petición conforme a los artículos 39 a 41 de la Ley 3/2026, que regulan la reclamación potestativa y el procedimiento de mediación, no un procedimiento arbitral.</p>"];
+            let preguntas = [
+  {
+    "question": "1. La evaluación anual está terminada, obra en poder del Departamento y no se encuentra en curso de elaboración ni de publicación general; simplemente no se ha incorporado todavía al portal. ¿Qué decisión se ajusta mejor a la normativa?",
+    "options": [
+      "a) Conceder el acceso si el documento obra en su poder y fue elaborado o adquirido en el ejercicio de sus funciones, sin que la falta de publicación altere su condición de información pública.",
+      "b) Inadmitirla por el solo hecho de no haberse incorporado todavía al portal de transparencia.",
+      "c) Exigir a Jon que espere a la siguiente actualización del portal.",
+      "d) Tramitarla como una petición de elaboración de información nueva."
+    ],
+    "correct": 0,
+    "caso": 0
+  },
+  {
+    "question": "2. La sociedad mercantil que ejecuta parte del programa está participada en un 60 % por entidades públicas. En relación con la Ley 19/2013:",
+    "options": [
+      "a) Solo queda sujeta si recibe, además, subvenciones superiores a 100.000 euros.",
+      "b) Está incluida en el ámbito subjetivo del título I por superar la participación pública el 50 %.",
+      "c) Queda excluida por tener forma societaria mercantil.",
+      "d) Únicamente debe suministrar información si así lo prevén sus estatutos."
+    ],
+    "correct": 1,
+    "caso": 0
+  },
+  {
+    "question": "3. La empresa contratista posee datos relativos a la gestión de inscripciones. Si el Departamento necesita esa información para cumplir sus obligaciones de transparencia:",
+    "options": [
+      "a) Jon debe solicitarla exclusivamente a la empresa y esta resolverá el acceso.",
+      "b) La empresa solo debe entregarla si Jon acredita un interés legítimo.",
+      "c) La empresa debe suministrarla al Departamento previo requerimiento, en los términos previstos en el contrato.",
+      "d) La información queda fuera de la Ley 19/2013 por encontrarse en poder de una entidad privada."
+    ],
+    "correct": 2,
+    "caso": 0
+  },
+  {
+    "question": "4. El órgano advierte que Jon no ha expresado por qué solicita la documentación. ¿Cómo debe actuar?",
+    "options": [
+      "a) Requerirle para que justifique un interés público superior.",
+      "b) Admitir únicamente la parte referida a contratos y convenios.",
+      "c) Tenerle por desistido si no motiva la petición en diez días.",
+      "d) Continuar la tramitación, pues la ausencia de motivación no es por sí sola causa de rechazo."
+    ],
+    "correct": 3,
+    "caso": 0
+  },
+  {
+    "question": "5. La solicitud no concreta el periodo temporal del listado de contratos menores. Conforme a la Ley 3/2026, el órgano debe:",
+    "options": [
+      "a) Requerir a Jon dentro de los diez días siguientes a la recepción para que concrete la información en un plazo improrrogable de diez días, suspendiendo el plazo para resolver.",
+      "b) Inadmitir inmediatamente toda la solicitud por imprecisa.",
+      "c) Conceder quince días para subsanar, sin suspender el plazo de resolución.",
+      "d) Interpretar necesariamente que se solicitan todos los contratos desde el inicio del programa."
+    ],
+    "correct": 0,
+    "caso": 0
+  },
+  {
+    "question": "6. Parte de la información no obra en poder del Departamento, pero este conoce qué órgano la posee. La actuación correcta es:",
+    "options": [
+      "a) Inadmitir esa parte y limitarse a indicar que no dispone de ella.",
+      "b) Remitirla al organismo competente e informar a Jon de esa circunstancia.",
+      "c) Pedir a Jon que presente una nueva solicitud ante el órgano competente.",
+      "d) Resolver denegando el acceso por imposibilidad material."
+    ],
+    "correct": 1,
+    "caso": 0
+  },
+  {
+    "question": "7. Uno de los documentos fue elaborado principalmente por otro departamento, aunque obra en poder del órgano receptor. ¿Quién debe decidir sobre el acceso?",
+    "options": [
+      "a) Gardena, mediante consulta previa vinculante.",
+      "b) El órgano receptor, por el solo hecho de custodiar una copia.",
+      "c) El otro departamento, al que debe remitirse la solicitud para que decida sobre el acceso.",
+      "d) Ambos departamentos mediante resolución conjunta obligatoria."
+    ],
+    "correct": 2,
+    "caso": 0
+  },
+  {
+    "question": "8. El informe jurídico solicitado era preceptivo en la tramitación del programa. El Departamento pretende inadmitirlo como información auxiliar. ¿Qué opción es correcta?",
+    "options": [
+      "a) La inadmisión procede siempre que el informe sea interno.",
+      "b) Solo puede accederse si el órgano autor del informe presta consentimiento.",
+      "c) Procede la inadmisión si el informe no fue determinante del acto final.",
+      "d) Su carácter preceptivo impide considerarlo auxiliar o de apoyo suficiente para inadmitir por esa causa."
+    ],
+    "correct": 3,
+    "caso": 0
+  },
+  {
+    "question": "9. Las notas y borradores son comunicaciones internas de trabajo, pero algunas contienen criterios que se incorporaron a la decisión final. Para valorar su inadmisión, el órgano debe atender especialmente a:",
+    "options": [
+      "a) Si carecen realmente de relevancia o interés público y >enen carácter auxiliar o de apoyo, motivando la inadmisión cuando concurra esa causa.",
+      "b) Si están firmados electrónicamente, pues la falta de firma determina su exclusión.",
+      "c) Si fueron redactados por personal funcionario de carrera.",
+      "d) Si Jon identifica a la persona autora de cada nota."
+    ],
+    "correct": 0,
+    "caso": 0
+  },
+  {
+    "question": "10. El certificado médico de Ane contiene datos de salud y ella se opone a su entrega. Sin una norma con rango de ley que ampare el acceso:",
+    "options": [
+      "a) Procede ponderar como si fueran datos personales ordinarios y entregar el certificado si el programa es público.",
+      "b) El acceso solo podría autorizarse con el consentimiento expreso de Ane.",
+      "c) Basta con que Jon alegue una finalidad investigadora.",
+      "d) Debe entregarse al terminar el trámite de audiencia, aunque Ane mantenga su oposición."
+    ],
+    "correct": 1,
+    "caso": 0
+  },
+  {
+    "question": "11. Si el certificado puede separarse del resto del expediente y la información restante conserva sentido:",
+    "options": [
+      "a) Debe denegarse todo el expediente para evitar una entrega fragmentaria.",
+      "b) Solo puede darse acceso parcial si Ane lo autoriza.",
+      "c) Debe facilitarse, cuando sea posible, acceso parcial, omitiendo el certificado e indicando qué parte se ha omitido.",
+      "d) La solicitud debe inadmitirse por requerir reelaboración."
+    ],
+    "correct": 2,
+    "caso": 0
+  },
+  {
+    "question": "12. El órgano puede anonimizar de manera irreversible ciertos anexos personales. En ese caso:",
+    "options": [
+      "a) La anonimización convierte la información en inexistente a efectos de acceso.",
+      "b) Debe denegarse igualmente porque los documentos originales contienen datos personales.",
+      "c) Solo cabe acceder si previamente se destruyen los documentos originales.",
+      "d) No procede limitar el acceso por protección de datos respecto de la información disociada que impide identificar a las personas afectadas."
+    ],
+    "correct": 3,
+    "caso": 0
+  },
+  {
+    "question": "13. Jon pide los nombres y puestos de las personas empleadas públicas responsables del programa, directamente vinculados a su organización. Como regla general:",
+    "options": [
+      "a) Procede el acceso a esos datos meramente identificativos, salvo que excepcionalmente prevalezcan la protección de datos u otros derechos constitucionalmente protegidos.",
+      "b) Se exige siempre consentimiento expreso y escrito de cada empleado público.",
+      "c) Solo pueden facilitarse los puestos, nunca los nombres.",
+      "d) Debe aplicarse automáticamente el límite de seguridad pública."
+    ],
+    "correct": 0,
+    "caso": 0
+  },
+  {
+    "question": "14. La empresa alega que divulgar determinada información económica perjudicaría sus intereses comerciales. Para aplicar ese límite, el órgano debe:",
+    "options": [
+      "a) Aceptar la oposición empresarial sin realizar valoración adicional.",
+      "b) Justificar y aplicar el límite de forma proporcionada, atendiendo al caso concreto y a la posible existencia de un interés público o privado superior que justifique el acceso.",
+      "c) Denegar todo el expediente, aunque el perjuicio afecte solo a una parte separable.",
+      "d) Inadmitir la solicitud por tratarse de documentación de una empresa."
+    ],
+    "correct": 1,
+    "caso": 0
+  },
+  {
+    "question": "15. El órgano concede audiencia a Ane y a la empresa por resultar identificadas y afectadas. Durante ese trámite:",
+    "options": [
+      "a) El plazo de resolución continúa sin alteración y las alegaciones deben presentarse en diez días.",
+      "b) La solicitud queda suspendida indefinidamente hasta que todas las terceras personas contesten.",
+      "c) Disponen de quince días para alegar y se suspende el plazo para resolver hasta recibir las alegaciones o hasta que finalice ese plazo.",
+      "d) Jon debe comparecer obligatoriamente en el trámite para mantener su solicitud."
+    ],
+    "correct": 2,
+    "caso": 0
+  },
+  {
+    "question": "16. Señale la respuesta INCORRECTA respecto de la modalidad y el coste del acceso:",
+    "options": [
+      "a) Si la información ya está disponible y es fácilmente accesible, puede indicarse la vía concreta para obtenerla.",
+      "b) El acceso es gratuito, sin perjuicio de tasas o precios regulados por copias o formatos distintos del original, que no excedan del coste real.",
+      "c) La imposibilidad técnica o el coste desmedido del formato pedido puede justificar otro modo de acceso.",
+      "d) La Administración puede cambiar el formato solicitado sin justificarlo en la resolución."
+    ],
+    "correct": 3,
+    "caso": 0
+  },
+  {
+    "question": "17. Por el volumen y la complejidad de la documentación, el Departamento amplía el plazo ordinario. Conforme a la Ley 3/2026, la ampliación máxima es:",
+    "options": [
+      "a) Quince días adicionales, comunicando la circunstancia a Jon.",
+      "b) Un mes adicional, sin necesidad de notificación.",
+      "c) Tres meses, previa autorización de Gardena.",
+      "d) Diez días hábiles, únicamente si existen terceras personas afectadas."
+    ],
+    "correct": 0,
+    "caso": 0
+  },
+  {
+    "question": "18. La resolución concede acceso parcial, cambia el formato y permite acceder a información pese a la oposición empresarial. ¿Qué exigencia comparten esas decisiones?",
+    "options": [
+      "a) Requieren dictamen previo favorable de Gardena.",
+      "b) Deben estar convenientemente motivadas.",
+      "c) Deben adoptarse por silencio positivo si vence el plazo.",
+      "d) Exigen la conformidad posterior de Jon."
+    ],
+    "correct": 1,
+    "caso": 0
+  },
+  {
+    "question": "19. Conforme a la Ley 3/2026, si transcurre el plazo máximo sin resolución expresa y notificada:",
+    "options": [
+      "a) La solicitud queda estimada y debe entregarse íntegramente la información.",
+      "b) Se produce la caducidad del procedimiento y Jon debe comenzar otro.",
+      "c) La solicitud se entiende desestimada, sin que desaparezca el deber de resolver expresamente.",
+      "d) La reclamación ante Gardena se presenta necesariamente dentro del mes siguiente al silencio."
+    ],
+    "correct": 2,
+    "caso": 0
+  },
+  {
+    "question": "20. Se concede acceso a información respecto de la cual la empresa se opuso durante la audiencia. La entrega efectiva:",
+    "options": [
+      "a) Se produce con la notificación de la resolución a Jon.",
+      "b) Se aplaza siempre tres meses, aunque nadie recurra.",
+      "c) Depende de que la empresa otorgue después su consentimiento.",
+      "d) Solo procede una vez vencido sin recurso el plazo de impugnación de la tercera persona o cuando sea firme la resolución que confirme el derecho de Jon."
+    ],
+    "correct": 3,
+    "caso": 0
+  },
+  {
+    "question": "21. Jon presenta reclamación ante Gardena y solicita un «proceso de arbitraje». Conforme a los artículos 39 a 41 de la Ley 3/2026, ¿cuál es la respuesta más precisa?",
+    "options": [
+      "a) La ley no configura un arbitraje: prevé una reclamación potestativa y, dentro de ella, un procedimiento de mediación que puede solicitarse en los términos del artículo 41.",
+      "b) Gardena debe dictar un laudo arbitral obligatorio para ambas partes.",
+      "c) La solicitud convierte automáticamente la reclamación en recurso de alzada.",
+      "d) El arbitraje sustituye siempre a la jurisdicción contencioso-administrativa."
+    ],
+    "correct": 0,
+    "caso": 0
+  },
+  {
+    "question": "22. Si el escrito de Jon se entiende materialmente como solicitud de mediación, ¿cuándo debe formalizarse?",
+    "options": [
+      "a) Antes de presentar la reclamación y en el plazo de un mes desde la resolución.",
+      "b) Dentro de los cinco días desde que haya tenido conocimiento de la interposición de la reclamación.",
+      "c) En cualquier momento anterior a la resolución de Gardena, sin límite temporal.",
+      "d) Dentro de los quince días de audiencia concedidos a Ane."
+    ],
+    "correct": 1,
+    "caso": 0
+  },
+  {
+    "question": "23. ¿Quién puede solicitar el inicio de la mediación vinculada a la reclamación de Jon?",
+    "options": [
+      "a) Únicamente Jon, por ser quien interpuso la reclamación.",
+      "b) Solo el Departamento, por ser responsable del expediente.",
+      "c) Cualquiera de las partes que intervienen en la reclamación.",
+      "d) Exclusivamente Gardena de oficio."
+    ],
+    "correct": 2,
+    "caso": 0
+  },
+  {
+    "question": "24. Recibida la solicitud de mediación, todas las partes interesadas la aceptan, pero el Departamento manifiesta que prefiere que Gardena resuelva directamente. ¿Qué consecuencia establece la Ley 3/2026?",
+    "options": [
+      "a) Prevalece la negativa del Departamento por ser parte pública.",
+      "b) La mediación solo continúa si Jon retira previamente la reclamación.",
+      "c) Gardena debe archivar la reclamación y remitir el asunto a un árbitro externo.",
+      "d) La Administración no puede oponerse a la mediación si todas las partes interesadas la aceptan."
+    ],
+    "correct": 3,
+    "caso": 0
+  },
+  {
+    "question": "25. Indique cuál NO es correcta sobre la reclamación de Jon y la mediación solicitada:",
+    "options": [
+      "a) La reclamación ante Gardena es potestativa, previa a la vía contencioso-administrativa y sustitutiva de los recursos administrativos.",
+      "b) Frente a un acto expreso, la reclamación puede presentarse en el plazo de un mes desde el día siguiente a su notificación.",
+      "c) Si el acto no es expreso, la reclamación puede presentarse en cualquier momento desde el día siguiente a aquel en que se produzcan los efectos del silencio.",
+      "d) La petición de mediación transforma la reclamación en un arbitraje y obliga a Gardena a dictar un laudo."
+    ],
+    "correct": 3,
+    "caso": 0
+  }
+];
+            let DOM = {};
+
+            const estado = {
+                preguntaActual: 0,
+                respuestasCorrectas: 0,
+                respuestasIncorrectas: 0,
+                totalPreguntas: preguntas.length
+            };
+
+            let botonesOpciones;
+            let indicesPreguntas;
+
+            function toggleClasses(element, addClass, removeClasses) {
+                if (removeClasses && removeClasses.length > 0) {
+                    removeClasses.forEach(cls => element.classList.remove(cls));
+                }
+                if (addClass) {
+                    element.classList.add(addClass);
+                }
+            }
+
+            function mostrarModal(message) {
+                DOM.modalMessage.textContent = message;
+                DOM.modalOverlay.classList.remove('hidden');
+            }
+
+            function ocultarModal() {
+                DOM.modalOverlay.classList.add('hidden');
+            }
+
+            function marcarRespuesta(index) {
+                const pregunta = preguntas[index];
+
+                const botonCorrecto = botonesOpciones[pregunta.correct];
+                const indiceCorrecto = indicesPreguntas[index];
+
+                toggleClasses(indiceCorrecto, null, ['correcta', 'incorrecta']);
+
+                if (pregunta.respuestaUsuario !== null) {
+                    [].concat(pregunta.correct).forEach(c => toggleClasses(botonesOpciones[c], 'correcta'));
+
+                    if (pregunta.esCorrecta) {
+                        toggleClasses(indiceCorrecto, 'correcta');
+                    } else {
+                        const botonSeleccionado = botonesOpciones[pregunta.respuestaUsuario];
+                        toggleClasses(botonSeleccionado, 'incorrecta');
+                        toggleClasses(indiceCorrecto, 'incorrecta');
+                    }
+                }
+            }
+
+            function mostrarPregunta() {
+                DOM.rectanguloResumen.classList.remove('hidden');
+
+                const pregunta = preguntas[estado.preguntaActual];
+                DOM.preguntaTexto.textContent = pregunta.question;
+                const sup = document.getElementById('supuesto');
+                if (pregunta.caso != null && supuestos[pregunta.caso]) {
+                    if (sup.dataset.caso !== String(pregunta.caso)) { document.getElementById('supuesto-texto').innerHTML = supuestos[pregunta.caso]; sup.dataset.caso = pregunta.caso; }
+                    sup.classList.remove('hidden');
+                } else sup.classList.add('hidden');
+                const ref = document.getElementById('referencia');
+                ref.textContent = pregunta.ref || '';
+                ref.classList.toggle('hidden', !(pregunta.comprobada && pregunta.ref));
+
+                botonesOpciones.forEach((boton, index) => {
+                    toggleClasses(boton, null, ['seleccionada', 'correcta', 'incorrecta']);
+                    boton.textContent = pregunta.options[index] || '';
+                    boton.classList.toggle('hidden', pregunta.options[index] === undefined);
+                    boton.disabled = pregunta.comprobada;
+                });
+
+                if (pregunta.respuestaUsuario !== null) {
+                    toggleClasses(botonesOpciones[pregunta.respuestaUsuario], 'seleccionada');
+                    if (pregunta.comprobada) {
+                        marcarRespuesta(estado.preguntaActual);
+                    }
+                }
+
+                if (indicesPreguntas) {
+                    indicesPreguntas.forEach(indice => indice.classList.remove('activa'));
+                    indicesPreguntas[estado.preguntaActual].classList.add('activa');
+                }
+
+                DOM.comprobarBtn.classList.toggle('hidden', pregunta.comprobada);
+                actualizarEstadoBotones();
+            }
+
+            function manejarSeleccion(event) {
+                const boton = event.target.closest('.opcion');
+                if (boton) {
+                    const pregunta = preguntas[estado.preguntaActual];
+                    if (!pregunta.comprobada) {
+                        botonesOpciones.forEach(b => toggleClasses(b, null, ['seleccionada']));
+                        toggleClasses(boton, 'seleccionada');
+                        pregunta.respuestaUsuario = parseInt(boton.dataset.index);
+                    }
+                }
+            }
+
+            function comprobarRespuesta() {
+                const pregunta = preguntas[estado.preguntaActual];
+                if (pregunta.respuestaUsuario === null) {
+                    mostrarModal('Por favor, selecciona una respuesta antes de comprobar.');
+                    return;
+                }
+
+                pregunta.comprobada = true;
+                pregunta.esCorrecta = [].concat(pregunta.correct).includes(pregunta.respuestaUsuario);
+
+                if (pregunta.esCorrecta) {
+                    estado.respuestasCorrectas++;
+                } else {
+                    estado.respuestasIncorrectas++;
+                }
+
+                marcarRespuesta(estado.preguntaActual);
+                actualizarResumen();
+                if (pregunta.ref) document.getElementById('referencia').classList.remove('hidden');
+
+                botonesOpciones.forEach(boton => boton.disabled = true);
+                DOM.comprobarBtn.classList.add('hidden');
+            }
+
+            function actualizarEstadoBotones() {
+                const esUltimaPregunta = estado.preguntaActual === estado.totalPreguntas - 1;
+                DOM.siguienteBtn.disabled = esUltimaPregunta;
+            }
+
+            function siguientePregunta() {
+                if (estado.preguntaActual < estado.totalPreguntas - 1) {
+                    estado.preguntaActual++;
+                    mostrarPregunta();
+                }
+            }
+
+            function crearIndices() {
+                DOM.indicesContenedor.innerHTML = Array.from(
+                    {length: estado.totalPreguntas},
+                    (_, i) => `<div class="indice-pregunta" data-index="${i}">${i+1}</div>`
+                ).join('');
+                indicesPreguntas = DOM.indicesContenedor.querySelectorAll('.indice-pregunta');
+            }
+
+            function manejarClickIndice(event) {
+                const indice = event.target.closest('.indice-pregunta');
+                if (indice) {
+                    estado.preguntaActual = parseInt(indice.dataset.index);
+                    mostrarPregunta();
+                }
+            }
+
+            function actualizarResumen() {
+                indicesPreguntas.forEach((indice, index) => {
+                    toggleClasses(indice, null, ['correcta', 'incorrecta']);
+                    const pregunta = preguntas[index];
+                    if (pregunta.comprobada) {
+                        if (pregunta.esCorrecta) {
+                            toggleClasses(indice, 'correcta');
+                        } else {
+                            toggleClasses(indice, 'incorrecta');
+                        }
+                    }
+                });
+            }
+
+            function cacheElements() {
+                return {
+                    preguntaTexto: document.getElementById('pregunta-texto'),
+                    opcionesContenedor: document.getElementById('opciones-contenedor'),
+                    siguienteBtn: document.getElementById('siguiente-btn'),
+                    comprobarBtn: document.getElementById('comprobar-btn'),
+                    indicesContenedor: document.getElementById('indices-contenedor'),
+                    contenedorTest: document.querySelector('section.contenedor-test'),
+                    rectanguloResumen: document.querySelector('footer.rectangulo-resumen'),
+                    modalOverlay: document.getElementById('custom-modal-overlay'),
+                    modalMessage: document.getElementById('custom-modal-message'),
+                    modalOkBtn: document.getElementById('custom-modal-ok'),
+                    contenidoPregunta: document.getElementById('contenido-pregunta')
+                };
+            }
+
+            function initData() {
+                preguntas = preguntas.map(p => ({
+                    ...p,
+                    respuestaUsuario: null,
+                    comprobada: false,
+                    esCorrecta: false
+                }));
+
+                const fragmentoOpciones = document.createDocumentFragment();
+                for (let i = 0; i < 4; i++) {
+                    const boton = document.createElement('button');
+                    boton.className = 'opcion';
+                    boton.dataset.index = i;
+                    fragmentoOpciones.appendChild(boton);
+                }
+                DOM.opcionesContenedor.appendChild(fragmentoOpciones);
+
+                botonesOpciones = Array.from(DOM.opcionesContenedor.querySelectorAll('.opcion'));
+
+                crearIndices();
+            }
+
+            function setupEvents() {
+                DOM.contenedorTest.addEventListener('click', (event) => {
+                    const target = event.target;
+                    if (target.id === 'siguiente-btn') {
+                        siguientePregunta();
+                    } else if (target.id === 'comprobar-btn') {
+                        comprobarRespuesta();
+                    } else if (target.classList.contains('opcion')) {
+                        manejarSeleccion(event);
+                    }
+                });
+
+                DOM.rectanguloResumen.addEventListener('click', (event) => {
+                    const target = event.target;
+                    if (target.classList.contains('indice-pregunta')) {
+                        manejarClickIndice(event);
+                    }
+                });
+
+                DOM.modalOkBtn.addEventListener('click', ocultarModal);
+            }
+
+            function init() {
+                DOM = cacheElements();
+                initData();
+                setupEvents();
+                mostrarPregunta();
+            }
+
+            init();
+        });
+    </script>
+
+    <script>
+        // Informa a la ventana padre (index.html) de la altura real de este
+        // contenido, para que el iframe que lo muestra se ajuste sin dejar
+        // hueco extra abajo. Se reenvía cada vez que cambia el contenido
+        // (cambio de pregunta, comprobar respuesta, etc.).
+        (function () {
+            function reportarAltura() {
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage(
+                        { tipo: "alturaContenido", altura: document.documentElement.scrollHeight },
+                        "*"
+                    );
+                }
+            }
+            window.addEventListener("load", reportarAltura);
+            new MutationObserver(reportarAltura).observe(document.body, {
+                childList: true,
+                subtree: true,
+                attributes: true
+            });
+        })();
+    </script>
+</body>
+</html>
